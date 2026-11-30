@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+      <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  
+ 
+
 </head>
 
 <body>
@@ -19,6 +23,75 @@
 
             </div>
         </section>
+
+        <section>
+            <h2 class="mb-3 font-serif text-xl font-bold">Météo de la pépinière</h2>
+            
+
+        <form id="weatherF" class="mb-4 flex flex-wrap items-end gap-2">
+
+            <div>
+                <label for="inputCity" class="label">Ville</label>
+                <input id="inputCity" class="input" placeholder="Ex. Safi" autocomplete="off">
+                <datalist id="listCity"></datalist>
+
+            </div>
+            <button type="submit" class="btn">Afficher la météo</button>
+        </form>
+            <div id="weatherRst"></div>
+        </section>
+
+        <section>
+            <section class="panel">
+                <h2 id="titleForm" class="mb-3 font-serif text-xl font-bold"> Ajouter une plante</h2>
+                <form id="plantForm">
+                    <div class=" grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                        <div class="flex flex-col gap-1">
+
+                            <label for="name" class="label">Nom commun</label>
+                            <input id="name" name="name" required class="input">
+                            <span class="error" id="errorName"></span>
+                        </div>
+
+
+                         <div class="flex flex-col gap-1">
+
+                            <label for="name" class="label">Catégorie</label>
+                            <input id="name" name="name" required class="input">
+                            <span class="error" id="errorCategorie"></span>
+                        </div>
+                    
+                         <div class="flex flex-col gap-1">
+
+                            <label for="name" class="label">Exposition</label>
+                            <input id="name" name="name" required class="input">
+                            <span class="error" id="error"></span>
+                        </div>
+                         <div class="flex flex-col gap-1">
+
+                            <label for="name" class="label">Quantité</label>
+                            <input id="name" name="name" required class="input">
+                            <span class="error" id="error"></span>
+                        </div>
+
+                         <div class="flex flex-col gap-1">
+
+                            <label for="name" class="label">Prix Unitaire (DH)</label>
+                            <input id="name" name="name" required class="input">
+                            <span class="error" id="error"></span>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button type="submit" id="sbtBtn">Ajouter la plante</button>
+                        <button type="button" id="cancel" class="btnAnnulation" hidden>Annuler Modification</button>
+                    </div>
+                    <p id="msg" class="mt-3 font-semibold text-moss "></p>
+                </form>
+            </section>
+        </section>
+
+
     </main>
 </body>
 
