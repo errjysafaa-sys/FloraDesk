@@ -5,4 +5,11 @@ const icons={"plante d'intérieur":"icons/indoor.svg",
     "Arbre fruitier":"icons/succulent.svg",
     "Ornementale":"icons/ornamental.svg"
     }
-    console.log(icons)
+    // console.log(icons["Ornementale"]);
+    // console.log(icons)
+    function el(tag,className,text){
+        const node=document.createElement(tag)
+        node.className=className
+        node.text=text
+        return node
+    }
