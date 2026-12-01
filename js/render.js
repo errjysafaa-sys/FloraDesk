@@ -76,3 +76,8 @@ export function renderPlants(visiblPlnt, tCount) {
     });
 
 }
+export function renderLoadError(msg){
+        const grid = document.querySelector("#plants-grid")
+grid.textContent=""
+grid.append(el("div","empty-state",msg))
+}
