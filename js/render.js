@@ -81,3 +81,17 @@ export function renderLoadError(msg){
 grid.textContent=""
 grid.append(el("div","empty-state",msg))
 }
+
+export function renderKp({ references, totalQuantity, totalValue, criticalCount }) {
+    const kreference=document.querySelector('#kReferences')
+        const kQte=document.querySelector('#kQte')
+    const kValue=document.querySelector('#kValue')
+    const kCritical=document.querySelector('#kCritical')
+
+    kreference.textContent=references
+
+    kQte.textContent=totalQuantity
+    kValue.textContent=totalValue
+kCritical.textContent=criticalCount
+
+}
