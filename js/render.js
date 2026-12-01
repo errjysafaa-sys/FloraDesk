@@ -1,4 +1,6 @@
 // render.js → el, createCard, renderPlants, puis un main.js minimal avec init() qui charge, stocke et affiche. Vous voyez alors les cartes et le badge « Stock critique », avec l'empty state.
+import { critiQ } from "./state.js"
+
 const fields =["name", "scientifiqName","categorie","exposition","watering","quantitie","price","image"]
 const icons={"plante d'intérieur":"icons/indoor.svg",
     "Aromantique":"icons/aromantic.svg",
@@ -13,3 +15,44 @@ const icons={"plante d'intérieur":"icons/indoor.svg",
         node.text=text
         return node
     }
+
+    function creatCard(plant){
+        const card=el("article","card"+(critiQ(plant)? "is-critocal":"")) // dans ce ligne en creerty un carte mais si stock 0 creery autre class
+        const media=el("div","card-media")
+        if(plant.image){
+            const img=el("img")
+            img.src=plant.image
+            img.alt=plant.className
+            img.loading="Aucun"
+
+    img.addEventListener("error", () => { media.textContent = icons[plant.categorie] || "+"; });
+
+    media.append(img)
+
+}else{
+    media.textContent=icons[plant.categorie]||"+"
+    media.setAttribute("aria-hidden", "true")
+}
+const body = el("div","card-body")
+body.append(el("h3","",plant.name))
+if(plant.scientifiqName)body.append(el("p","card-sci",plant.scientifiqName))
+body.append(el("p","card-meta",`${plant.categorie} . ${plant.exposition}`))
+body.append(el("p","card-meta",`Arrosage : ${plant.watering}`))
+body.append(el("p","card-meta",`Stock:${plant.quantitie} unit`))
+body.append(el("p","card-price",formaDH(plant.price)))
+
+if(critiQ(plant))body.append(el("span","badge","stock critique"))
+const actions =el("div","card-action")
+const editbtn=el("button","secondary", "modifier")
+editbtn.dataset.action="edit"
+editbtn.dataset.id=plant.id
+
+const deletbtn=el("button","danger","supprimer")
+deletbtn.dataset.action="delete"
+deletbtn.dataset.id=plant.id
+ deleteBtn.setAttribute("aria-label", `Supprimer ${plant.name}`);
+  actions.append(editBtn, deleteBtn);
+
+  card.append(media, body, actions);
+  return card;
+}
