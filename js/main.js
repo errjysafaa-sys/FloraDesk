@@ -1,10 +1,10 @@
 // ajouter une plante 
 import { loadplant } from "./api.js";
-import { setPlants, getPlants } from "./state.js";
+import { setPlants, getPlants,comtKpi } from "./state.js";
 import * as view from "./render.js";
 
 function updateView() {
-//   view.renderKpis(computeKpis(getPlants()));
+view.renderKp(comtKpi(getPlants()));
   view.renderPlants(getPlants());
 }
 
