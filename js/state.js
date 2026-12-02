@@ -15,4 +15,18 @@ export const setFilter=(key,value)=> state[key]=value // pour changer le search 
 export const getPlantsId=(id)=>{return state.plants.find(function(p){
     return p.id ===id   //pour trouver un plante par ID 
 })}
-console.log(getPlantsId)
+// console.log(getPlantsId)
+
+export function critiQ(plant){
+    return plant.quantity <=criStock
+}
+export function comtKpi(plants){
+    return{
+        References:plants.length,
+        totalQuantity:plants.reduce((total,plant)=>{
+             return total+plant.quantity},0),
+             totalValue:plants.reduce((total,plant)=>{
+                return total+ plant.quantity * plant.price},0),
+                criticalCount:plants.filter(plant=>plant.quantity<=5).length
+    }
+}
