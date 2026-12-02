@@ -97,8 +97,21 @@ export function renderKp({ references, totalQuantity, totalValue, criticalCount 
 }
 // convertie les donner dans form en Array
 export function getFrmData(frm){
-    const data =Object.fromEntries(new FormData(frm))
+    const data =Object.fromEntries(new FormData(frm))  // object.fromEntries: methode de js accueiller les donner sous forme key et velleur et converti a un obj / new formData est API par js qui rassemblait les donner de input dans form
     field.forEach(f=>{data[f]=(data[f]||"").trim()})
     return data
 
+}
+export function showFrmErrs(errors){
+   for(let f of field){
+    const er=document.querySelector("#error-")
+    const input =document.querySelector(f)
+    er.textContent=errors[f]||""
+    if(errors[f]){
+        input.setAttribute("aria-invalid","true")
+    }else{
+        input.setAttribute("aria-invalid","false")
+    }
+    
+   }
 }
