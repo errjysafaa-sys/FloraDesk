@@ -1,6 +1,5 @@
 
-import { categ, expo
-    , watering } from "./config.js"
+import { categ, expo, watering } from "./config.js"
 
 const reg = {
     name: /^[A-Za-zÀ-ÿ' -]{2,40}$/,     // lettres, espaces, apostr, tiret (2 à 40)
@@ -10,14 +9,13 @@ const reg = {
     image: /^(https?:\/\/\S+)?$/i
 
 }
-function validateP(val) {
+ export function validateP(val) {
     const errors = {}
 
     if (!reg.name.test(val.name)) errors.name = "le nom doit contenir 2 à40 lettres Sans chiffre "
 
     if (!reg.scientificName.test(val.scientificName)) errors.scientificName = "invalide"
     if (!categ.includes(val.category)) errors.category = "choisissez d'autre categorie"
-
     if (!expo.includes(val.expo)) errors.exposition = "choisissez une expossition"
     if (!watering.includes(val.watering)) errors.exposition = "choisissez une exposition "
     if (!reg.price.test(val.price)) errors.price = "Entrer Number "
@@ -25,4 +23,19 @@ function validateP(val) {
     if (!reg.quantity.test(val.quantity)) errors.quantity = "Entrer la Quantité en entier "
 
 
+}
+
+export function plant(raw){
+    return{
+        name:raw.name,
+        scientificName:raw.scientificName,
+        category:raw.category,
+        exposition:raw.exposition,
+        watering:raw.watering,
+        quantity:Number(raw.quantity),
+        price:Number(raw.price),
+        image:raw.image
+
+
+    }
 }
