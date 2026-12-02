@@ -115,3 +115,15 @@ export function showFrmErrs(errors){
     
    }
 }
+export function restFrm(){
+    const plantForm=document.querySelector("#plantForm")
+    plantForm.reset()
+    showFrmErrs({})
+
+}
+
+export function showFrmsg(text){
+    const msg=document.querySelector("#msg")
+    msg.textContent=text
+    
+}
