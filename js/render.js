@@ -95,6 +95,13 @@ export function renderKp({ references, totalQuantity, totalValue, criticalCount 
     kCritical.textContent=criticalCount
 
 }
+//Remplissage des array automatiq
+export function RempSelect(select,placeholder,valu,allOPp){
+    select.innerHtML=""
+    select.append(new Option(placeholder,allOPp)?"all":"")
+    valu.forEach(v=>select.append(new Option(v,v)))
+
+}
 // convertie les donner dans form en Array
 export function getFrmData(frm){
     const data =Object.fromEntries(new FormData(frm))  // object.fromEntries: methode de js accueiller les donner sous forme key et velleur et converti a un obj / new formData est API par js qui rassemblait les donner de input dans form
@@ -125,5 +132,8 @@ export function restFrm(){
 export function showFrmsg(text){
     const msg=document.querySelector("#msg")
     msg.textContent=text
-    
+
+}
+export function fillForm(plant){
+    field.forEach(f=>document.querySelector(f).value=plant[f]?? "")
 }
