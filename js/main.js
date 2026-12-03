@@ -1,10 +1,10 @@
 // ajouter une plante 
-import { loadplant } from "./api.js";
-import { setPlants, getPlants,comtKpi } from "./state.js";
+import { loadplant,getWeather,getAdvic } from "./api.js";
 import * as view from "./render.js";
 import { validateP,plant } from "./validation.js";
-import { addPlnt,updatPlant,getPlantsId,getPlants } from "./state.js";
+import {comtKpi, setPlants,addPlnt,updatPlant,getPlantsId,getPlants ,deletPlnt} from "./state.js";
 let edit=null
+
 function updateView() {
 view.renderKp(comtKpi(getPlants()));
   view.renderPlants(getPlants());
@@ -24,8 +24,8 @@ async function init() {
 function AffFSubmit(event){
   event.preventDefault()
   const plantForm=document.querySelector("#plantForm")
+  const raw=view.getFrmData(plantForm)
   const errors= validateP(raw)
-  const raw=view.getFormData(plantForm)
   view.showFrmErrs(errors)
   if(Object.keys(errors).length>0)return
   const data =plant(raw)
@@ -65,6 +65,27 @@ function handGridclick(event){
     plantForm.scrollIntoView({behavior:"smoth"})
     nom.focus()
 
+    if(button.dataset.action==="delete"){
+      if(confirm(`Supprimer <${plant.nom} del'inventaire ?>`)) deletPlnt(id)
+        if (edit===id)cancelEdit()
+    }
   }
+}
+async function loadWTr(c) {
+  if(!c){
+    view.weathererrorLoad("Veillez saisir le nom d'une ville")
+    return
+  }
+  view.weatherLoad()
+  try{
+
+    const weat=await getWeather(c)
+    view.renderWeat(weat,getAdvic(weat))
+  }catch(error){
+    const msg=error instanceof TypeError?"Erreur réseau :vérifier votre Connection internet ":error.msg
+    view.weathererrorLoad(msg)
+
+  }
+  
 }
 init();
