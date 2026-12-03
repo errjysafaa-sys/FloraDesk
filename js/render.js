@@ -35,13 +35,13 @@ function creatCard(plant) {
         media.setAttribute("aria-hidden", "true")
     }
     const body = el("div", "card-body p-5 space-y-3")
-    body.append(el("h3","text-xl font-bold text-gray-800", plant.name))
+    body.append(el("h3", "text-xl font-bold text-gray-800", plant.name))
     if (plant.scientificName) {
-    body.append(el("p", "card-sci text-sm italic text-gray-500", plant.scientificName))
-    body.append(el("p", "card-meta text-sm text-gray-600", `${plant.category} . ${plant.exposition}`))
-    body.append(el("p", "card-meta text-sm text-gray-600", `Arrosage : ${plant.watering}`))
-    body.append(el("p", "card-meta text-sm text-gray-600", `Stock:${plant.quantity} unit`))
-    body.append(el("p", "card-price text-lg font-bold text-green-700", `${plant.price} dh`))
+        body.append(el("p", "card-sci text-sm italic text-gray-500", plant.scientificName))
+        body.append(el("p", "card-meta text-sm text-gray-600", `${plant.category} . ${plant.exposition}`))
+        body.append(el("p", "card-meta text-sm text-gray-600", `Arrosage : ${plant.watering}`))
+        body.append(el("p", "card-meta text-sm text-gray-600", `Stock:${plant.quantity} unit`))
+        body.append(el("p", "card-price text-lg font-bold text-green-700", `${plant.price} dh`))
     }
     if (critiQ(plant)) body.append(el("span", "badge", "stock critique"))
     const actions = el("div", "card-action flex gap-3 p-5 pt-0")
@@ -77,82 +77,105 @@ export function renderPlants(visiblPlnt, tCount) {
     });
 
 }
-export function renderLoadError(msg){
-        const grid = document.querySelector("#plants-grid")
-grid.textContent=""
-grid.append(el("div","empty-state",msg))
+export function renderLoadError(msg) {
+    const grid = document.querySelector("#plants-grid")
+    grid.textContent = ""
+    grid.append(el("div", "empty-state", msg))
 }
 
 export function renderKp({ references, totalQuantity, totalValue, criticalCount }) {
-    const kReferences=document.querySelector('#kReferences')
-        const kQte=document.querySelector('#kQte')
-    const kValue=document.querySelector('#kValue')
-    const kCritical=document.querySelector('#kCritical')
+    const kReferences = document.querySelector('#kReferences')
+    const kQte = document.querySelector('#kQte')
+    const kValue = document.querySelector('#kValue')
+    const kCritical = document.querySelector('#kCritical')
 
-    kReferences.textContent=references
-    kQte.textContent=totalQuantity
-    kValue.textContent=totalValue
-    kCritical.textContent=criticalCount
+    kReferences.textContent = references
+    kQte.textContent = totalQuantity
+    kValue.textContent = totalValue
+    kCritical.textContent = criticalCount
 
 }
 //Remplissage des array automatiq cate expo arrosa
-export function RempSelect(select,placeholder,valu,allOPp){
-    select.innerHtML=""
-    select.append(new Option(placeholder,allOPp)?"all":"")
-    valu.forEach(v=>select.append(new Option(v,v)))
+export function RempSelect(select, placeholder, valu, allOPp) {
+    select.innerHtML = ""
+    select.append(new Option(placeholder, allOPp) ? "all" : "")
+    valu.forEach(v => select.append(new Option(v, v)))
 
 }
 // convertie les donner dans form en Array
-export function getFrmData(frm){
-    const data =Object.fromEntries(new FormData(frm))  // object.fromEntries: methode de js accueiller les donner sous forme key et velleur et converti a un obj / new formData est API par js qui rassemblait les donner de input dans form
-    field.forEach(f=>{data[f]=(data[f]||"").trim()})
+export function getFrmData(frm) {
+    const data = Object.fromEntries(new FormData(frm))  // object.fromEntries: methode de js accueiller les donner sous forme key et velleur et converti a un obj / new formData est API par js qui rassemblait les donner de input dans form
+    field.forEach(f => { data[f] = (data[f] || "").trim() })
     return data
 
 }
-export function showFrmErrs(errors){
-   for(let f of field){
-    const er=document.querySelector("#error-")
-    const input =document.querySelector(f)
-    er.textContent=errors[f]||""
-    if(errors[f]){
-        input.setAttribute("aria-invalid","true")
-    }else{
-        input.setAttribute("aria-invalid","false")
+export function showFrmErrs(errors) {
+    for (let f of field) {
+        const er = document.querySelector("#error-")
+        const input = document.querySelector(f)
+        er.textContent = errors[f] || ""
+        if (errors[f]) {
+            input.setAttribute("aria-invalid", "true")
+        } else {
+            input.setAttribute("aria-invalid", "false")
+        }
+
     }
-    
-   }
 }
-export function restFrm(){
-    const plantForm=document.querySelector("#plantForm")
+export function restFrm() {
+    const plantForm = document.querySelector("#plantForm")
     plantForm.reset()
     showFrmErrs({})
 
 }
 
-export function showFrmsg(text){
-    const msg=document.querySelector("#msg")
-    msg.textContent=text
+export function showFrmsg(text) {
+    const msg = document.querySelector("#msg")
+    msg.textContent = text
 
 }
-export function fillForm(plant){
-    field.forEach(f=>document.querySelector(f).value=plant[f]?? "")
+export function fillForm(plant) {
+    field.forEach(f => document.querySelector(f).value = plant[f] ?? "")
 }
-export function updFMode(editing){
+export function updFMode(editing) {
 
-    const titleForm=document.querySelector("#titleForm")
-    const sbtBtn=document.querySelector("#sbtBtn")
-    const cancel=document.querySelector("#cancel")
-    titleForm.textContent=editing?"Modifiez la Plante ": "Ajouter une Plante "
-    sbtBtn.textContent=editing?"Enregistrer les modification " : "Ajouter la plante"
-    cancel.hidden=!editing
+    const titleForm = document.querySelector("#titleForm")
+    const sbtBtn = document.querySelector("#sbtBtn")
+    const cancel = document.querySelector("#cancel")
+    titleForm.textContent = editing ? "Modifiez la Plante " : "Ajouter une Plante "
+    sbtBtn.textContent = editing ? "Enregistrer les modification " : "Ajouter la plante"
+    cancel.hidden = !editing
 
 
 }
 
-export function weatherLoad(){
-    const box=document.querySelector("#weatherRst")
-    box.className="wather"
-    box.textContent=""
-    box.append(el("span","loader"),document.createTextNode("Chargement de la météo..."))
+export function weatherLoad() {
+    const box = document.querySelector("#weatherRst")
+    box.className = "wather"
+    box.textContent = ""
+    box.append(el("span", "loader"), document.createTextNode("Chargement de la météo..."))
+
+
+}
+export function renderWeat(wather, advice) {
+    const box = document.querySelector("#weatherRst")
+
+    box.className = "weather"
+    box.textContent = ""
+    box.append(
+        el("p", "", `${wather.city},${wather.country || ""}`),
+        el("p", "wather-temp", `${wather.temperature}°C`),
+        el("p", "", `Vent:${wather.wind}km/h .Précipitations :${wather.preciption}mm`),
+        el("p", "", `Conseil : ${advice}`)
+
+    )
+
+}
+
+export function weathererrorLoad(msg) {
+    const box = document.querySelector("#weatherRst")
+    box.className = "watherError"
+    box.textContent = msg
+
 
 }
