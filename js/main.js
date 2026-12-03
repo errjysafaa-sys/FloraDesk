@@ -4,7 +4,7 @@ import { setPlants, getPlants,comtKpi } from "./state.js";
 import * as view from "./render.js";
 import { validateP,plant } from "./validation.js";
 import { addPlnt,updatPlant } from "./state.js";
-let edit=0
+let edit=null
 function updateView() {
 view.renderKp(comtKpi(getPlants()));
   view.renderPlants(getPlants());
@@ -36,10 +36,15 @@ function AffFSubmit(event){
   }else{
     updatPlant(edit,data)
     view.showFrmErrs(`${data.name} a été modifiée`)
-  } editingId = null;
+  } edit = null;
   view.resetForm();
   saveAndUpdate();
 
+}
+function cancelEdit(){
+  edit=null
+  view.restFrm()
+  view.showFrmErrs("")
 }
 
 init();
