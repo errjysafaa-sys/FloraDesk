@@ -148,3 +148,11 @@ export function updFMode(editing){
 
 
 }
+
+export function weatherLoad(){
+    const box=document.querySelector("#weatherRst")
+    box.className="wather"
+    box.textContent=""
+    box.append(el("span","loader"),document.createTextNode("Chargement de la météo..."))
+
+}
