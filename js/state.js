@@ -39,3 +39,9 @@ function gesID(){
 export function addPlnt(d){
     state.plants.push({id:gesID(),...d})
 }
+export function updatPlant(id,data){
+    state.plants=state.plants.map(p=>(p.id===id?{...p,...data}:p))
+}
+export function deletPlnt(id){
+    state.plants=state.plants.filter(p=>p.id !==id)
+}
