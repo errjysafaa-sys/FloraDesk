@@ -95,7 +95,7 @@ export function renderKp({ references, totalQuantity, totalValue, criticalCount 
     kCritical.textContent=criticalCount
 
 }
-//Remplissage des array automatiq
+//Remplissage des array automatiq cate expo arrosa
 export function RempSelect(select,placeholder,valu,allOPp){
     select.innerHtML=""
     select.append(new Option(placeholder,allOPp)?"all":"")
@@ -136,4 +136,15 @@ export function showFrmsg(text){
 }
 export function fillForm(plant){
     field.forEach(f=>document.querySelector(f).value=plant[f]?? "")
+}
+export function updFMode(editing){
+
+    const titleForm=document.querySelector("#titleForm")
+    const sbtBtn=document.querySelector("#sbtBtn")
+    const cancel=document.querySelector("#cancel")
+    titleForm.textContent=editing?"Modifiez la Plante ": "Ajouter une Plante "
+    sbtBtn.textContent=editing?"Enregistrer les modification " : "Ajouter la plante"
+    cancel.hidden=!editing
+
+
 }
