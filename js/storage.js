@@ -7,3 +7,8 @@ export function sauvgarder(p){
 }
 
 
+export function loadplant(){
+    const data=localStorage.getItem(kplant)
+    return data? JSON.parse(data):[]
+
+}
