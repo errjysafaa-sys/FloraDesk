@@ -22,11 +22,20 @@ export function critiQ(plant){
 }
 export function comtKpi(plants){
     return{
-        References:plants.length,
+        references:plants.length  ,
         totalQuantity:plants.reduce((total,plant)=>{
              return total+plant.quantity},0),
              totalValue:plants.reduce((total,plant)=>{
                 return total+ plant.quantity * plant.price},0),
                 criticalCount:plants.filter(plant=>plant.quantity<=5).length
     }
+}
+
+
+function gesID(){
+    const maxn=state.plants.reduce((max,p)=>Math.max(max,Number(p.id.split("-")[1])),0)
+    return "plt-"+String(maxn+1).padStart(3,"0")
+}
+export function addPlnt(d){
+    state.plants.push({id:gesID(),...d})
 }
