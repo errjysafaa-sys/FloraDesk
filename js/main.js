@@ -3,7 +3,7 @@ import { loadplant } from "./api.js";
 import { setPlants, getPlants,comtKpi } from "./state.js";
 import * as view from "./render.js";
 import { validateP,plant } from "./validation.js";
-import { addPlnt,updatPlant } from "./state.js";
+import { addPlnt,updatPlant,getPlantsId,getPlants } from "./state.js";
 let edit=null
 function updateView() {
 view.renderKp(comtKpi(getPlants()));
@@ -47,4 +47,24 @@ function cancelEdit(){
   view.showFrmErrs("")
 }
 
+function handGridclick(event){
+  const nom=document.querySelector("#nom")
+  const plantForm=document.querySelector("#plantForm")
+  const button =event.target.closest("button[adata-action]")
+  if(!button)return
+
+  const id =button.dataset.id
+  const plant=getPlantsId(id)
+  if(!plant)return
+  
+  if(button.dataset.action==="edit"){
+    edit=id
+    view.fillForm(plant)
+    view.setformMode(true)
+    view.showFrmErrs("")
+    plantForm.scrollIntoView({behavior:"smoth"})
+    nom.focus()
+
+  }
+}
 init();
