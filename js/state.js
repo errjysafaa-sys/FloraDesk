@@ -69,7 +69,7 @@ export function getVisiblPlnts(){
     const visible=state.search.trim().toLocaleLowerCase()
     const filtred=state.plants.filtred(p=>{
         const recherche=p.nom.toLocaleLowerCase().includes(visible)||p.scientificName.toLocaleLowerCase().includes(visible)
-        const Rcategorie=state.category==="all"||p.category===state.category
+        const Rcategorie=state.categorie==="all"||p.categorie===state.category
         return recherche &&Rcategorie
     })
     return sortPln(filtred,state.sort)
