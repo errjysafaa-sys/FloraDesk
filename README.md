@@ -56,3 +56,19 @@ FloraDesk/
 7. Météo : « Safi » OK ; « Xyzabc » → message d'erreur ; couper internet → erreur réseau.
 8. Recharger la page → les modifications sont conservées (localStorage).
 9. Tester à 360 px, 768 px et 1280 px de large.
+## Screenshots
+
+###  Header +tableau de bord
+![Dashboard](./images/TableauBord.png)
+
+### Ajouter une Plante
+![Inventory](./images/AjouterPlante.png)
+
+### Inventory
+![Inventory](./images/Inventaire.png)
+
+### Weather
+![Weather](./images/Meteo.png)
+
+### Footer
+![Inventory](./images/footer.png)
