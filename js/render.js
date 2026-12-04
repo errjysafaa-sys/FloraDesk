@@ -3,11 +3,56 @@ import { critiQ } from "./state.js"
 
 const field = ["name", "scientificName", "category", "exposition", "watering", "quantity", "price", "image"];
 const icons = {
-    "plante d'intérieur": "icons/indoor.svg",
-    "Aromantique": "icons/aromantic.svg",
-    "Arbre fruitier": "icons/succulent.svg",
-    "Ornementale": "icons/ornamental.svg"
-}
+    "Plante d'intérieur": `
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 55V28" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 35C15 35 10 23 12 10C25 10 36 17 32 35Z" fill="#828650"/>
+            <path d="M32 29C32 15 43 8 55 10C56 23 48 33 32 29Z" fill="#828650"/>
+            <path d="M20 55H44L41 44H23L20 55Z" fill="#828650"/>
+        </svg>
+    `,
+
+    "Aromatique": `
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 55V12" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 25C20 25 15 17 17 9C27 9 33 15 32 25Z" fill="#828650"/>
+            <path d="M32 35C44 35 49 27 47 19C37 19 31 25 32 35Z" fill="#828650"/>
+            <path d="M32 44C21 44 17 37 19 31C28 31 33 36 32 44Z" fill="#828650"/>
+            <path d="M32 55H18" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+    `,
+
+    "Arbre fruitier": `
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 55V35" stroke="#828650" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 55H20M32 55H44" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="21" cy="22" r="11" fill="#828650"/>
+            <circle cx="42" cy="22" r="11" fill="#828650"/>
+            <circle cx="32" cy="13" r="11" fill="#828650"/>
+            <circle cx="21" cy="22" r="3" fill="#E8EBD9"/>
+            <circle cx="42" cy="22" r="3" fill="#E8EBD9"/>
+        </svg>
+    `,
+
+    "Plante ornementale": `
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 49V17" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 29C20 29 14 21 15 12C26 11 33 18 32 29Z" fill="#828650"/>
+            <path d="M32 37C44 37 50 29 49 20C38 19 31 26 32 37Z" fill="#828650"/>
+            <path d="M32 49C21 49 17 42 18 35C27 34 33 41 32 49Z" fill="#828650"/>
+            <path d="M18 55H46L42 49H22L18 55Z" fill="#828650"/>
+        </svg>
+    `,
+
+    "Succulente": `
+        <svg viewBox="0 0 64 64" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 48C18 48 12 37 18 27C23 18 41 18 46 27C52 37 46 48 32 48Z" fill="#828650"/>
+            <path d="M32 42C24 35 25 22 32 12C39 22 40 35 32 42Z" fill="#828650"/>
+            <path d="M32 49V55" stroke="#828650" stroke-width="3" stroke-linecap="round"/>
+            <path d="M20 55H44L41 49H23L20 55Z" fill="#828650"/>
+        </svg>
+    `
+};
 // console.log(icons["Ornementale"]);
 // console.log(icons)
 function el(tag, className, text) {
@@ -18,7 +63,7 @@ function el(tag, className, text) {
 }
 
 function creatCard(plant) {
-const card = el("article","card bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 hover:-translate-y-1 " +(critiQ(plant) ? "is-critical" : ""))
+    const card = el("article", "card bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 hover:-translate-y-1 " + (critiQ(plant) ? "is-critical" : ""))
     const media = el("div", "card-media h-48 bg-green-50 flex items-center justify-center overflow-hidden")
     if (plant.image) {
         const img = el("img")
@@ -26,12 +71,12 @@ const card = el("article","card bg-white rounded-2xl shadow-md hover:shadow-xl t
         img.alt = plant.name
         img.loading = "lazy"
 
-        img.addEventListener("error", () => { media.textContent = icons[plant.category] || "+"; });
+        img.addEventListener("error", () => { media.innerHTML = icons[plant.category] || "+"; });
 
         media.append(img)
 
     } else {
-        media.textContent = icons[plant.category] || "+"
+        media.innerHTML = icons[plant.category] || "+";
         media.setAttribute("aria-hidden", "true")
     }
     const body = el("div", "card-body p-5 space-y-3")
@@ -167,7 +212,7 @@ export function weatherLoad() {
     const box = document.querySelector("#weatherRst")
     box.className = "wather mt-4 rounded-2xl border border-green-100 bg-white p-6 shadow-bold flex items-center gap-3 text-green-700"
     box.textContent = ""
-    box.append( el("span", "w-5 h-5 rounded-full border-4 border-green-200 border-t-green-600 animate-spin"),    el("p", "text-bold font-medium", "Chargement de la météo..."))
+    box.append(el("span", "w-5 h-5 rounded-full border-4 border-green-200 border-t-green-600 animate-spin"), el("p", "text-bold font-medium", "Chargement de la météo..."))
 
 
 }
@@ -176,7 +221,7 @@ export function renderWeat(wather, advice) {
 
     box.className = "weather mt-5 rounded-3xl border border-green-100 bg-gradient-to-br from-green-50 via-white to-emerald-100 p-6 shadow-md"
     box.textContent = ""
-   const header = el("div", "flex flex-wrap items-center justify-between gap-3 mb-6");
+    const header = el("div", "flex flex-wrap items-center justify-between gap-3 mb-6");
 
     header.append(
         el("h3", "text-xl font-bold text-green-900",

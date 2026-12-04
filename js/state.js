@@ -24,7 +24,7 @@ export function critiQ(plant) {
 }
 export function comtKpi(plants) {
     return {
-        references: plants.length,
+        references: new Set(plants.map(p => p.category)).size,
         totalQuantity: plants.reduce((total, plant) => {
             return total + plant.quantity
         }, 0),
@@ -37,11 +37,13 @@ export function comtKpi(plants) {
 
 
 function gesID() {
-  const maxn = state.plants.reduce((max, p) => {
-        const number = Number(p.id?.split("-")[1]) || 0
-        return Math.max(max, number)
-    }, 0)
-        return "plt-" + String(maxn + 1).padStart(3, "0")
+    //   const maxn = state.plants.reduce((max, p) => {
+    //         const number = Number(p.id?.split("-")[1]) || 0
+    //         return Math.max(max, number)
+    //     }, 0)
+    //         return "plt-" + String(maxn + 1).padStart(3, "0")
+    return crypto.randomUUID()
+
 }
 export function addPlnt(d) {
     state.plants.push({ id: gesID(), ...d })
@@ -68,12 +70,15 @@ export function sortPln(list, crit) {
 
 
 }
-export function getVisiblPlnts(){
-    const visible=state.search.trim().toLocaleLowerCase()
-    const filtred=state.plants.filter(p=>{
-        const recherche=p.name.toLocaleLowerCase().includes(visible)||(p.scientificName||"").toLocaleLowerCase().includes(visible)
-        const Rcategorie=state.category==="all"||p.category===state.category
-        return recherche &&Rcategorie
-    })
-    return sortPln(filtred,state.sort)
+export function getVisiblPlnts() {
+    const visible = state.search.trim().toLocaleLowerCase()
+    const filtred = state.plants.filter(p => {
+        const recherche = p.name.toLocaleLowerCase().includes(visible) ||
+            (p.scientificName || "").toLocaleLowerCase().includes(visible);
+
+        const Rcategorie = state.category === "all" || p.category === state.category;
+
+        return recherche && Rcategorie && p.quantity > 0;
+    });
+    return sortPln(filtred, state.sort)
 }
