@@ -14,15 +14,15 @@ const reg = {
 
     if (!reg.name.test(val.name)) errors.name = "le nom doit contenir 2 à40 lettres Sans chiffre "
 
-    if (!reg.scientificName.test(val.scientificName)) errors.scientificName = "invalide"
+    if (val.scientificName && !reg.scientificName.test(val.scientificName)) errors.scientificName = "invalide"
     if (!categ.includes(val.category)) errors.category = "choisissez d'autre categorie"
-    if (!expo.includes(val.expo)) errors.exposition = "choisissez une expossition"
-    if (!watering.includes(val.watering)) errors.exposition = "choisissez une exposition "
+    if (!expo.includes(val.exposition )) errors.exposition = "choisissez une expossition"
+    if (!watering.includes(val.watering)) errors.watering = "Choisissez un type d'arrosage "
     if (!reg.price.test(val.price)) errors.price = "Entrer Number "
     if (!reg.image.test(val.image)) errors.image = "L'URL doit commencer par http:// ou https://."
     if (!reg.quantity.test(val.quantity)) errors.quantity = "Entrer la Quantité en entier "
 
-
+return errors
 }
 
 export function plant(raw){
