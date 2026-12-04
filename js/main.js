@@ -137,5 +137,8 @@ try{
     );
   }
 
+  const city =saveCity()||defaultCity
+  inputCity.value=city
+  loadWTr(city)
 }
 init();
