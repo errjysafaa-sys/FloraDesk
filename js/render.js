@@ -18,13 +18,13 @@ function el(tag, className, text) {
 }
 
 function creatCard(plant) {
-    const card = el("article", "card bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 hover:-translate-y-1" + (critiQ(plant) ? "is-critocal" : "")) // dans ce ligne en creerty un carte mais si stock 0 creery autre class
+const card = el("article","card bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100 hover:-translate-y-1 " +(critiQ(plant) ? "is-critical" : ""))
     const media = el("div", "card-media h-48 bg-green-50 flex items-center justify-center overflow-hidden")
     if (plant.image) {
         const img = el("img")
         img.src = plant.image
-        img.alt = plant.className
-        img.loading = "Aucun"
+        img.alt = plant.name
+        img.loading = "lazy"
 
         img.addEventListener("error", () => { media.textContent = icons[plant.category] || "+"; });
 
@@ -38,11 +38,12 @@ function creatCard(plant) {
     body.append(el("h3", "text-xl font-bold text-gray-800", plant.name))
     if (plant.scientificName) {
         body.append(el("p", "card-sci text-sm italic text-gray-500", plant.scientificName))
-        body.append(el("p", "card-meta text-sm text-gray-600", `${plant.category} . ${plant.exposition}`))
-        body.append(el("p", "card-meta text-sm text-gray-600", `Arrosage : ${plant.watering}`))
-        body.append(el("p", "card-meta text-sm text-gray-600", `Stock:${plant.quantity} unit`))
-        body.append(el("p", "card-price text-lg font-bold text-green-700", `${plant.price} dh`))
     }
+    body.append(el("p", "card-meta text-sm text-gray-600", `${plant.category} . ${plant.exposition}`))
+    body.append(el("p", "card-meta text-sm text-gray-600", `Arrosage : ${plant.watering}`))
+    body.append(el("p", "card-meta text-sm text-gray-600", `Stock:${plant.quantity} unit`))
+    body.append(el("p", "card-price text-lg font-bold text-green-700", `${plant.price} dh`))
+
     if (critiQ(plant)) body.append(el("span", "badge", "stock critique"))
     const actions = el("div", "card-action flex gap-3 p-5 pt-0")
     const editbtn = el("button", "secondary flex-1 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-medium transition ", "modifier")
@@ -96,12 +97,17 @@ export function renderKp({ references, totalQuantity, totalValue, criticalCount 
 
 }
 //Remplissage des array automatiq cate expo arrosa
-export function RempSelect(select, placeholder, valu, allOPp) {
-    select.innerHtML = ""
-    select.append(new Option(placeholder, allOPp) ? "all" : "")
+export function RempSelect(select, valu, placeholder, allOPp) {
+    select.innerHTML = ""
+    select.append(new Option(placeholder, allOPp ? "all" : ""))
     valu.forEach(v => select.append(new Option(v, v)))
 
 }
+export function fillDatalist(datalist, values) {
+    datalist.innerHTML = "";
+    values.forEach(v => datalist.append(new Option(v)));
+}
+
 // convertie les donner dans form en Array
 export function getFrmData(frm) {
     const data = Object.fromEntries(new FormData(frm))  // object.fromEntries: methode de js accueiller les donner sous forme key et velleur et converti a un obj / new formData est API par js qui rassemblait les donner de input dans form
@@ -111,8 +117,9 @@ export function getFrmData(frm) {
 }
 export function showFrmErrs(errors) {
     for (let f of field) {
-        const er = document.querySelector("#error-")
-        const input = document.querySelector(f)
+        const er = document.querySelector("#error-" + f)
+        const input = document.querySelector("#" + f)
+        if (!er || !input) continue;
         er.textContent = errors[f] || ""
         if (errors[f]) {
             input.setAttribute("aria-invalid", "true")
@@ -135,7 +142,12 @@ export function showFrmsg(text) {
 
 }
 export function fillForm(plant) {
-    field.forEach(f => document.querySelector(f).value = plant[f] ?? "")
+    field.forEach(f => {
+        const input = document.querySelector("#" + f)
+        if (input) {
+            input.value = plant[f] ?? "";
+        }
+    });
 }
 export function updFMode(editing) {
 
@@ -151,30 +163,70 @@ export function updFMode(editing) {
 
 export function weatherLoad() {
     const box = document.querySelector("#weatherRst")
-    box.className = "wather"
+    box.className = "wather mt-4 rounded-2xl border border-green-100 bg-white p-6 shadow-sm flex items-center gap-3 text-green-700"
     box.textContent = ""
-    box.append(el("span", "loader"), document.createTextNode("Chargement de la météo..."))
+    box.append( el("span", "w-5 h-5 rounded-full border-4 border-green-200 border-t-green-600 animate-spin"),    el("p", "text-sm font-medium", "Chargement de la météo..."))
 
 
 }
 export function renderWeat(wather, advice) {
     const box = document.querySelector("#weatherRst")
 
-    box.className = "weather"
+    box.className = "weather mt-5 rounded-3xl border border-green-100 bg-gradient-to-br from-green-50 via-white to-emerald-100 p-6 shadow-md"
     box.textContent = ""
-    box.append(
-        el("p", "", `${wather.city},${wather.country || ""}`),
-        el("p", "wather-temp", `${wather.temperature}°C`),
-        el("p", "", `Vent:${wather.wind}km/h .Précipitations :${wather.preciption}mm`),
-        el("p", "", `Conseil : ${advice}`)
+   const header = el("div", "flex flex-wrap items-center justify-between gap-3 mb-6");
 
-    )
+    header.append(
+        el("h3", "text-xl font-bold text-green-900",
+            `${wather.city}, ${wather.country || ""}`),
+        el("span", "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700",
+            "Météo actuelle")
+    );
 
+    // Temperature
+    const temperature = el("div", "text-center mb-6");
+
+    temperature.append(
+        el("p", "text-sm font-medium text-slate-500", "Température actuelle"),
+        el("p", "text-6xl font-bold text-green-700 my-2",
+            `${wather.temperature}°C`),
+        el("p", "text-sm text-slate-500", "Conditions météorologiques")
+    );
+
+    // Informations météo
+    const infos = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6");
+
+    const wind = el("div", "rounded-2xl bg-white border border-green-100 p-4");
+    wind.append(
+        el("p", "text-sm text-slate-500 mb-2", "Vent"),
+        el("p", "text-xl font-bold text-slate-800",
+            `${wather.wind} km/h`)
+    );
+
+    const rain = el("div", "rounded-2xl bg-white border border-green-100 p-4");
+    rain.append(
+        el("p", "text-sm text-slate-500 mb-2", "Précipitations"),
+        el("p", "text-xl font-bold text-slate-800",
+            `${wather.precipitation} mm`)
+    );
+
+    infos.append(wind, rain);
+
+    // Conseil
+    const conseil = el("div",
+        "rounded-2xl bg-green-100 border border-green-200 p-4");
+
+    conseil.append(
+        el("p", "font-bold text-green-900 mb-2", "Conseil pour vos plantes"),
+        el("p", "text-sm text-green-800 leading-relaxed", advice)
+    );
+
+    box.append(header, temperature, infos, conseil);
 }
 
 export function weathererrorLoad(msg) {
     const box = document.querySelector("#weatherRst")
-    box.className = "watherError"
+    box.className = "watherError mt-4 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-700"
     box.textContent = msg
 
 
