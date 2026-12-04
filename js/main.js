@@ -4,6 +4,7 @@ import * as view from "./render.js";
 import { categ,expo,watering,city,defaultCity } from "./config.js";
 import { validateP,plant } from "./validation.js";
 import {comtKpi, setPlants,addPlnt,updatPlant,getPlantsId,getPlants ,deletPlnt, setFilter} from "./state.js";
+import { loadCity,sauvgarder,loadplt,saveCity } from "./storage.js";
 let edit=null
 
 function updateView() {
@@ -126,8 +127,15 @@ weatherF.addEventListener("submit",e=>{
   loadWTr(inputCity.value.trim())
 
 })
-
-
+try{
+  const saved =loadplt()
+  setPlants(saved !== null ? saved:await loadplant())
+  updateView()
+}catch (error) {
+    view.renderLoadError(
+      "Impossible de charger l'inventaire. Lancez le projet avec un serveur local (ex. Live Server)."
+    );
+  }
 
 }
 init();
