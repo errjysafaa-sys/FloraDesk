@@ -3,8 +3,8 @@ const state = {
 
     plants: [],
     search: "",
-    categorie: "all",
-    sort: "name-asc"
+    category: "all",
+    sort: "nameAsc"
 }
 
 // 
@@ -37,8 +37,11 @@ export function comtKpi(plants) {
 
 
 function gesID() {
-    const maxn = state.plants.reduce((max, p) => Math.max(max, Number(p.id.split("-")[1])), 0)
-    return "plt-" + String(maxn + 1).padStart(3, "0")
+  const maxn = state.plants.reduce((max, p) => {
+        const number = Number(p.id?.split("-")[1]) || 0
+        return Math.max(max, number)
+    }, 0)
+        return "plt-" + String(maxn + 1).padStart(3, "0")
 }
 export function addPlnt(d) {
     state.plants.push({ id: gesID(), ...d })
@@ -53,8 +56,8 @@ export function deletPlnt(id) {
 export function sortPln(list, crit) {
     const copy = [...list]
     switch (crit) {
-        case "nameAsc": return copy.sort((a, b) => a.nom.localeCompare(b.nom, "fr"))
-        case "namDesc": return copy.sort((a, b) => b.nom.localeCompare(a.nom, "fr"))
+        case "nameAsc": return copy.sort((a, b) => a.name.localeCompare(b.name, "fr"))
+        case "namDesc": return copy.sort((a, b) => b.name.localeCompare(a.name, "fr"))
         case "prixAsc": return copy.sort((a, b) => a.price - b.price)
         case "prixDesc": return copy.sort((a, b) => b.price - a.price)
         case "qteAsy": return copy.sort((a, b) => a.quantity - b.quantity);
@@ -67,9 +70,9 @@ export function sortPln(list, crit) {
 }
 export function getVisiblPlnts(){
     const visible=state.search.trim().toLocaleLowerCase()
-    const filtred=state.plants.filtred(p=>{
-        const recherche=p.nom.toLocaleLowerCase().includes(visible)||p.scientificName.toLocaleLowerCase().includes(visible)
-        const Rcategorie=state.categorie==="all"||p.categorie===state.category
+    const filtred=state.plants.filter(p=>{
+        const recherche=p.name.toLocaleLowerCase().includes(visible)||(p.scientificName||"").toLocaleLowerCase().includes(visible)
+        const Rcategorie=state.category==="all"||p.category===state.category
         return recherche &&Rcategorie
     })
     return sortPln(filtred,state.sort)
