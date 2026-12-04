@@ -7,8 +7,22 @@ export function sauvgarder(p){
 }
 
 
-export function loadplant(){
-    const data=localStorage.getItem(kplant)
-    return data? JSON.parse(data):[]
+export function loadplt(){
+    try{
 
+          const data=localStorage.getItem(kplant)
+    return data? JSON.parse(data):[]
+    }catch(error){
+
+         console.error("Erreur LocalStorage:", error)
+        return []
+    }
+  
+
+}
+export function saveCity(city){
+    localStorage.setItem(kcity,city)
+}
+export function loadCity() {
+    return localStorage.getItem(kcity) || "";
 }
