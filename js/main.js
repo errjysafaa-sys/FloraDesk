@@ -1,8 +1,9 @@
 // ajouter une plante 
 import { loadplant,getWeather,getAdvic } from "./api.js";
 import * as view from "./render.js";
+import { categ,expo,watering,city,defaultCity } from "./config.js";
 import { validateP,plant } from "./validation.js";
-import {comtKpi, setPlants,addPlnt,updatPlant,getPlantsId,getPlants ,deletPlnt} from "./state.js";
+import {comtKpi, setPlants,addPlnt,updatPlant,getPlantsId,getPlants ,deletPlnt, setFilter} from "./state.js";
 let edit=null
 
 function updateView() {
@@ -60,7 +61,7 @@ function handGridclick(event){
   if(button.dataset.action==="edit"){
     edit=id
     view.fillForm(plant)
-    view.setformMode(true)
+    view.updFMode(true)
     view.showFrmErrs("")
     plantForm.scrollIntoView({behavior:"smoth"})
     nom.focus()
@@ -81,11 +82,52 @@ async function loadWTr(c) {
 
     const weat=await getWeather(c)
     view.renderWeat(weat,getAdvic(weat))
+    // saveCity(c)
   }catch(error){
     const msg=error instanceof TypeError?"Erreur réseau :vérifier votre Connection internet ":error.msg
     view.weathererrorLoad(msg)
 
   }
   
+}
+ async function init(){
+   const plantForm=document.querySelector("#pplantForm")
+   const cancel=document.querySelector("#cancel")
+   const plt=document.querySelector("#plants-grid")
+   const searshInp=document.querySelector("#searshInp")
+   const cat=document.querySelector("#category-filter")
+   const sortSelect=document.querySelector("#sortSelect")
+   
+   const inputCity=document.querySelector("#inputCity")
+
+   const weatherF=document.querySelector("#weatherF")
+
+  view.RempSelect(document.querySelector("#category"),categ,"_Choisir_")
+  view.RempSelect(document.querySelector("#Exposition"),expo,"_Choisir_")
+    view.RempSelect(document.querySelector("#qte"),categ,"_Choisir_")
+  view.RempSelect(document.querySelector("#aros"),watering,"_Choisir_")
+view.RempSelect(document.querySelector("#category-filter"),categ,"Toutes les categories",true)
+  view.fillDatalist(document.querySelector("#listCity"),city)
+ 
+plantForm.addEventListener("submit",AffFSubmit)
+cancel.addEventListener("click",cancelEdit)
+plt.addEventListener("click",handGridclick)
+searshInp.addEventListener("input",e=>{setFilter("search",e.target.value)
+   updateView()
+  })
+cat.addEventListener("change",e=>{setFilter("category",e.target.value)
+  updatPlant()
+})
+sortSelect.addEventListener("change",e=>{setFilter("sort",e.target.value)
+  updatPlant()
+})
+weatherF.addEventListener("submit",e=>{
+  e.preventDefault()
+  loadWTr(inputCity.value.trim())
+
+})
+
+
+
 }
 init();
