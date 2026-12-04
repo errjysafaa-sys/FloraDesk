@@ -10,33 +10,72 @@
     </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-[] via-white to-emerald-50  bg-imatext-slate-800">
-    <main class="mx-auto max-w-7xl space-y-8 px-5 py-8">
-        <section>
+<body id="top" class="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 text-slate-800">    <main class="mx-auto max-w-7xl space-y-8 px-5 py-8">
+      
+<header class="sticky top-0 z-50 border-b border-green-100 bg-white/90 backdrop-blur-xl shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+        <a href="#top" class="flex items-center gap-3">
+                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-600 text-2xl shadow-md shadow-green-200">
++</div>
+                <div>
+                <h1 class="text-2xl font-extrabold tracking-tight text-green-800">
+                    Flora<span class="text-emerald-500">Desk</span>
+                </h1>
+                
+ <p class="text-xs font-medium text-slate-500">
+                    Gestion intelligente de pépinière
+                </p>         </div>
+            </a>
+
+                  <nav class="hidden items-center gap-8 md:flex">
+
+                <a href="#top" class="text-sm font-semibold text-green-700 transition hover:text-green-600">Accueil</a>
+                                <a href="#weather" class="text-sm font-semibold text-green-700 transition hover:text-green-600">Météo</a>
+                <a href="#plantForm" class="text-sm font-semibold text-green-700 transition hover:text-green-600">Ajouter une plante</a>
+                                <a href="#Inventaire" class="text-sm font-semibold text-green-700 transition hover:text-green-600">Accueil</a>
+
+
+            </nav>
+
+<a href="#plantForm" class="hidden rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-green-100 transition hover:bg-green-700 hover:-translate-y-0.5 active:scale-95 sm:inline-flex">+ Nouvelle plante
+        </a>
+
+        </div>
+    </header>
+    
+    <section>
             <h2 class="mb-5 text-3xl font-bold text-green-700">Tableau de bord</h2>
             <div class=" grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-                <div class="kpi rounded-2xl border border-green-100 bg-white p-5 transition " ><span class="kLabel mb-3 block text-sm font-medium text-slate-500">Références</span><strong id="kReferences" class="text-3xl font-bold text-green-400 ">0</strong></div>
-                <div class="kpi rounded-2xl border border-red-100 bg-white p-5 transition "><span class="kLabel mb-3 block text-sm font-medium text-slate-500">Unités en stock</span><strong id="kQte" class="text-3xl font-bold text-red-600 ">0</strong></div>
-                <div class="kpi rounded-2xl border border-yellow-100 bg-white p-5 transition "><span class="kLabel  mb-3 block text-sm font-medium text-slate-500">Valeur du stock</span><strong id="kValue" class="text-3xl font-bold text-yellow-500 ">0</strong></div>
-                <div class="kAlert rounded-2xl border border-blue-100 bg-white p-5 transition "><span class="kLabel  mb-3 block text-sm font-medium text-slate-500">Stock critique</span><strong id="kCritical" class="text-3xl font-bold text-blue-700 ">0</strong></div>
+                <div class="kpi rounded-2xl border border-green-100 bg-white p-5 transition "><span
+                        class="kLabel mb-3 block text-sm font-medium text-slate-500">Références</span><strong
+                        id="kReferences" class="text-3xl font-bold text-green-400 ">0</strong></div>
+                <div class="kpi rounded-2xl border border-red-100 bg-white p-5 transition "><span
+                        class="kLabel mb-3 block text-sm font-medium text-slate-500">Unités en stock</span><strong
+                        id="kQte" class="text-3xl font-bold text-red-600 ">0</strong></div>
+                <div class="kpi rounded-2xl border border-yellow-100 bg-white p-5 transition "><span
+                        class="kLabel  mb-3 block text-sm font-medium text-slate-500">Valeur du stock</span><strong
+                        id="kValue" class="text-3xl font-bold text-yellow-500 ">0</strong></div>
+                <div class="kAlert rounded-2xl border border-blue-100 bg-white p-5 transition "><span
+                        class="kLabel  mb-3 block text-sm font-medium text-slate-500">Stock critique</span><strong
+                        id="kCritical" class="text-3xl font-bold text-blue-700 ">0</strong></div>
 
             </div>
         </section>
 
-        <section class="rounded-2xl border border-green-100 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-xl font-bold text-green-900">Météo de la pépinière</h2>
+<section id="weather" class="rounded-2xl border border-green-100 bg-white p-6 shadow-sm">            <h2 class="mb-4 text-xl font-bold text-green-900">Météo de la pépinière</h2>
 
 
             <form id="weatherF" class="mb-4 flex flex-wrap items-end gap-3">
-
-                <div>
                     <label for="inputCity" class="label block text-sm font-semibold text-slate-700">Ville</label>
-                    <input id="inputCity" class="input w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100" placeholder="Ex. Safi" autocomplete="off">
+                    <input id="inputCity"
+                        class="input w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                     list="listCity"   placeholder="Ex. Safi" autocomplete="off">
                     <datalist id="listCity"></datalist>
 
-                </div>
-                <button type="submit" class="btn rounded-xl bg-green-500 px-5 py-3 font-semibold text-white shadow-sm transition hover:border-green-800 active:scale-95">Afficher la météo</button>
+                <button type="submit"
+                    class="btn rounded-xl bg-green-500 px-5 py-3 font-semibold text-white shadow-sm transition hover:border-green-800 active:scale-95">Afficher
+                    la météo</button>
             </form>
             <div id="weatherRst"></div>
         </section>
@@ -44,63 +83,78 @@
         <section>
             <section class="panel border border-green-100 bg-white p-6 shadow-sm">
                 <h2 id="titleForm" class="mb-5 text-green-900 text-xl font-bold"> Ajouter une plante</h2>
-                <form id="plantForm">
+                <form id="plantForm" novalidate>
                     <div class=" grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
                         <div class="field flex-col gap-1">
 
                             <label for="name" class="label text-sm font-semibold text-slate-700">Nom commun</label>
-                            <input id="name" name="name" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100 ">
-                            <span class="error text-xs text-red-600" id="errorName"></span>
+                            <input type="text" id="name" name="name" required
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100 ">
+                            <span class="error text-xs text-red-600" id="error-name"></span>
                         </div>
 
-                         <div class="field flex-col gap-1">
-            <label for="scientificName" class="label text-sm font-semibold text-slate-700">Nom scientifique (optionnel)</label>
-            <input id="scientificName" name="scientificName" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-            <span class="error" id="error-scientificName" class="error text-xs text-red-600" id="errorCategorie"></span>
-          </div>
+                        <div class="field flex-col gap-1">
+                            <label for="scientificName" class="label text-sm font-semibold text-slate-700">Nom
+                                scientifique (optionnel)</label>
+                            <input id="scientificName" name="scientificName" 
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
+                            <span  id="error-scientificName" class="error text-xs text-red-600"></span>
+                        </div>
 
 
                         <div class=" field flex-col gap-1">
 
-                            <label for="categorie" class="label text-sm font-semibold text-slate-700">Catégorie</label>
-                            <input id="categorie" name="categorie" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-                            <span class="error text-xs text-red-600" id="errorCategorie"></span>
+                            <label for="category" class="label text-sm font-semibold text-slate-700">Catégorie</label>
+                            <select id="category" name="category" required
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"></select>
+                            <span class="error text-xs text-red-600" id="error-categorie"></span>
                         </div>
 
                         <div class=" field flex-col gap-1">
 
-                            <label for="expo" class="label text-sm font-semibold text-slate-700">Exposition</label>
-                            <input id="expo" name="expo" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-                            <span class="error text-xs text-red-600" id="error"></span>
+                            <label for="exposition"
+                                class="label text-sm font-semibold text-slate-700">Exposition</label>
+                            <select id="exposition" name="exposition" required
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"></select>
+                            <span class="error text-xs text-red-600" id="error-exposition"></span>
                         </div>
                         <div class="field flex flex-col gap-1">
 
-                            <label for="qte" class="label text-sm font-semibold text-slate-700">Quantité</label>
-                            <input id="qte" name="qte" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-                            <span class="error text-xs text-red-600" id="error"></span>
+                            <label for="quantity" class="label text-sm font-semibold text-slate-700">Quantité</label>
+                            <input type="number" id="quantity" name="quantity" required
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
+                            <span class="error text-xs text-red-600" id="error-quantity"></span>
                         </div>
 
-                          <div class="field">
-            <label for="aros"  class="label text-sm font-semibold text-slate-700">Arrosage</label>
-            <select id="aros" name="aros" required></select>
-            <span class="error" id="error-watering"></span>
-          </div>
+                        <div class="field">
+                            <label for="watering" class="label text-sm font-semibold text-slate-700">Arrosage</label>
+                            <select id="watering"name="watering" required   class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"></select>
+                            <span class="error" id="error-watering"></span>
+                        </div>
                         <div class="field flex-col gap-1">
 
-                            <label for="pu" class="label text-sm font-semibold text-slate-700">Prix Unitaire (DH)</label>
-                            <input id="pu" name="pu" required class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-                            <span class="error text-xs text-red-600" id="error"></span>
+                            <label for="price" class="label text-sm font-semibold text-slate-700">Prix Unitaire
+                                (DH)</label>
+                            <input type="number" id="price" name="price" required
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
+                            <span class="error text-xs text-red-600" id="error-price"></span>
                         </div>
-                         <div class="field field-wide">
-            <label for="image" class="label text-sm font-semibold text-slate-700">URL de l'image (optionnel)</label>
-            <input id="image" name="image" inputmode="url" class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
-            <span class="error" id="error-image"></span>
-          </div>
+                        <div class="field field-wide">
+                            <label for="image" class="label text-sm font-semibold text-slate-700">URL de l'image
+                                (optionnel)</label>
+                            <input id="image" name="image" inputmode="url"
+                                class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100">
+                            <span class="error" id="error-image"></span>
+                        </div>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-2">
-                        <button type="submit" id="sbtBtn" class="rounded-xl bg-green-500 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-green-800 active:scale-95">Ajouter la plante</button>
-                        <button type="button" id="cancel" class="btnAnnulation rounded-xl bg-slate-100 px-6 py-2.5 font-semibold text-slate-600 transition hover:bg-slate-200 " hidden>Annuler Modification</button>
+                        <button type="submit" id="sbtBtn"
+                            class="rounded-xl bg-green-500 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-green-800 active:scale-95">Ajouter
+                            la plante</button>
+                        <button type="button" id="cancel"
+                            class="btnAnnulation rounded-xl bg-slate-100 px-6 py-2.5 font-semibold text-slate-600 transition hover:bg-slate-200 "
+                            hidden>Annuler Modification</button>
                     </div>
                     <p id="msg" class="mt-3 font-semibold text-green-600"></p>
                 </form>
@@ -112,13 +166,20 @@
             <div class="mb-4 grid gap-4 sm:grid-cols-[2fr_1fr]">
                 <div class="flex flex-col gap-1">
                     <label for="searshInp" class="text-sm font-semibold text-slate-700">Rechercher</label>
-                    <input type="search " placeholder="Nom commun" class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100" id="searshInp">
+                    <input type="search " placeholder="Nom commun"
+                        class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"
+                        id="searshInp">
+                </div>
+                <div class="field">
+                    <label for="category-filter">Catégorie</label>
+                    <select id="category-filter"   class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-100"></select>
                 </div>
 
                 <div flex flex-col gap-1>
                     <label for="sortSelect" class="label text-sm font-semibold text-slate-700">Trier par</label>
 
-                    <select name="" id="sortSelect" class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:ring-4 focus:ring-green-100">
+                    <select name="" id="sortSelect"
+                        class="input rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-green-500 focus:ring-4 focus:ring-green-100">
                         <option value="nameAsc">Nom(A => Z)</option>
                         <option value="namDesc">Nom(Z => A)</option>
                         <option value="prixAsc">Prix croissant</option>
