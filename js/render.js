@@ -35,16 +35,18 @@ const card = el("article","card bg-white rounded-2xl shadow-md hover:shadow-xl t
         media.setAttribute("aria-hidden", "true")
     }
     const body = el("div", "card-body p-5 space-y-3")
-    body.append(el("h3", "text-xl font-bold text-gray-800", plant.name))
+    body.append(el("h2", "font-['Caveat'] text-4xl text-[#4d673a]", plant.name))
     if (plant.scientificName) {
-        body.append(el("p", "card-sci text-sm italic text-gray-500", plant.scientificName))
+        body.append(el("p", "card-sci text-bold italic text-gray-900", plant.scientificName))
     }
-    body.append(el("p", "card-meta text-sm text-gray-600", `${plant.category} . ${plant.exposition}`))
-    body.append(el("p", "card-meta text-sm text-gray-600", `Arrosage : ${plant.watering}`))
-    body.append(el("p", "card-meta text-sm text-gray-600", `Stock:${plant.quantity} unit`))
-    body.append(el("p", "card-price text-lg font-bold text-green-700", `${plant.price} dh`))
+    body.append(el("p", "card-meta text-bold text-[#828650]", `Categorie : ${plant.category} `))
+    body.append(el("p", "card-meta text-bold text-[#828650]", `Exposition :  ${plant.exposition}`))
 
-    if (critiQ(plant)) body.append(el("span", "badge", "stock critique"))
+    body.append(el("p", "card-meta text-bold text-[#828650]", `Arrosage : ${plant.watering}`))
+    body.append(el("p", "card-meta text-bold text-[#828650]", `Stock : ${plant.quantity} unit`))
+    body.append(el("p", "card-price text-lg font-bold text-green-700", ` ${plant.price} dh`))
+
+    if (critiQ(plant)) body.append(el("span", "badge text-red-500 text-bold", "stock critique"))
     const actions = el("div", "card-action flex gap-3 p-5 pt-0")
     const editbtn = el("button", "secondary flex-1 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-medium transition ", "modifier")
     editbtn.dataset.action = "edit"
@@ -163,9 +165,9 @@ export function updFMode(editing) {
 
 export function weatherLoad() {
     const box = document.querySelector("#weatherRst")
-    box.className = "wather mt-4 rounded-2xl border border-green-100 bg-white p-6 shadow-sm flex items-center gap-3 text-green-700"
+    box.className = "wather mt-4 rounded-2xl border border-green-100 bg-white p-6 shadow-bold flex items-center gap-3 text-green-700"
     box.textContent = ""
-    box.append( el("span", "w-5 h-5 rounded-full border-4 border-green-200 border-t-green-600 animate-spin"),    el("p", "text-sm font-medium", "Chargement de la météo..."))
+    box.append( el("span", "w-5 h-5 rounded-full border-4 border-green-200 border-t-green-600 animate-spin"),    el("p", "text-bold font-medium", "Chargement de la météo..."))
 
 
 }
@@ -187,25 +189,25 @@ export function renderWeat(wather, advice) {
     const temperature = el("div", "text-center mb-6");
 
     temperature.append(
-        el("p", "text-sm font-medium text-slate-500", "Température actuelle"),
+        el("p", "text-bold font-medium text-slate-500", "Température actuelle"),
         el("p", "text-6xl font-bold text-green-700 my-2",
             `${wather.temperature}°C`),
-        el("p", "text-sm text-slate-500", "Conditions météorologiques")
+        el("p", "text-bold text-slate-500", "Conditions météorologiques")
     );
 
     // Informations météo
-    const infos = el("div", "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6");
+    const infos = el("div", "grid grid-cols-1 bold:grid-cols-2 gap-4 mb-6");
 
     const wind = el("div", "rounded-2xl bg-white border border-green-100 p-4");
     wind.append(
-        el("p", "text-sm text-slate-500 mb-2", "Vent"),
+        el("p", "text-bold text-slate-500 mb-2", "Vent"),
         el("p", "text-xl font-bold text-slate-800",
             `${wather.wind} km/h`)
     );
 
     const rain = el("div", "rounded-2xl bg-white border border-green-100 p-4");
     rain.append(
-        el("p", "text-sm text-slate-500 mb-2", "Précipitations"),
+        el("p", "text-bold text-slate-500 mb-2", "Précipitations"),
         el("p", "text-xl font-bold text-slate-800",
             `${wather.precipitation} mm`)
     );
@@ -218,7 +220,7 @@ export function renderWeat(wather, advice) {
 
     conseil.append(
         el("p", "font-bold text-green-900 mb-2", "Conseil pour vos plantes"),
-        el("p", "text-sm text-green-800 leading-relaxed", advice)
+        el("p", "text-bold text-green-800 leading-relaxed", advice)
     );
 
     box.append(header, temperature, infos, conseil);
@@ -226,7 +228,7 @@ export function renderWeat(wather, advice) {
 
 export function weathererrorLoad(msg) {
     const box = document.querySelector("#weatherRst")
-    box.className = "watherError mt-4 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-700"
+    box.className = "watherError mt-4 rounded-2xl border border-red-200 bg-red-50 p-5 text-bold font-medium text-red-700"
     box.textContent = msg
 
 
